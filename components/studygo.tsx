@@ -1,0 +1,17 @@
+"use client";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { ArrowRight, BookOpen, ChevronRight, Flame, LayoutDashboard, LogOut, Sparkles, Trophy, UserRound, Zap } from "lucide-react";
+import { type DashboardView } from "@/lib/types";
+import { api, Brand, Notice, Loading } from "./common";
+import { Tracks, Progress, Profile, Dashboard } from "./dashboard";
+import { Plans, PaymentScreen } from "./plans";
+import { LessonScreen } from "./lesson";
+export { Landing } from "./landing";
+export { Auth } from "./auth";
+export { PublicPlans } from "./plans";
+
+const navItems=[{href:"/aprender",label:"Meu início",icon:LayoutDashboard},{href:"/trilhas",label:"Trilhas",icon:BookOpen},{href:"/progresso",label:"Progresso",icon:Trophy},{href:"/perfil",label:"Perfil",icon:UserRound}];
+
+export function AppPage({section,lessonId,paymentId}:{section:string;lessonId?:string;paymentId?:string}){const router=useRouter();const[data,setData]=useState<DashboardView|null>(null);const[error,setError]=useState("");const[refresh,setRefresh]=useState(0);useEffect(()=>{fetch("/api/me",{cache:"no-store"}).then(async r=>{if(r.status===401){router.replace("/entrar");return;}const d=await r.json();if(!r.ok)throw new Error(d.error);setData(d);}).catch(e=>setError(e.message));},[router,refresh]);async function logout(){try{await api("/api/auth/logout",{});router.push("/entrar");}catch(e){setError((e as Error).message);}}return <div className="app-layout"><aside className="sidebar"><Brand/><span className="nav-caption">SUA JORNADA</span><nav>{navItems.map(item=><Link key={item.href} href={item.href} className={section===item.href.slice(1)?"active":""}><item.icon size={20}/>{item.label}{section===item.href.slice(1)&&<span className="nav-active-dot"/>}</Link>)}</nav><div className="sidebar-premium"><Sparkles size={24}/><h3>Vá um passo além.</h3><p>Mais trilhas. Mais possibilidades.</p><Link href="/planos">Conhecer Premium <ArrowRight size={15}/></Link></div><button className="logout" onClick={logout}><LogOut size={17}/> Sair da conta</button><small>Um passo de cada vez. 🌱</small></aside><div className="app-body"><header className="app-topbar"><span className="breadcrumb">Sua jornada <ChevronRight size={14}/><strong>{section==="aprender"?"Meu início":section==="licao"?"Aprendendo":section==="pagamento"?"Pagamento":navItems.find(i=>i.href.slice(1)===section)?.label||"Premium"}</strong></span><div className="topbar-stats"><span><Flame size={18}/>{data?.user.streak||0} <em>dias</em></span><span><Zap size={18}/>{data?.user.xp||0} <em>XP</em></span><Link className="avatar" href="/perfil" aria-label="Seu perfil">{data?.user.name.charAt(0).toUpperCase()||"S"}</Link></div></header><main className="app-main">{error?<Notice>{error}<button className="text-button" onClick={()=>window.location.reload()}>Tentar de novo</button></Notice>:!data?<Loading/>:section==="aprender"?<Dashboard data={data}/>:section==="trilhas"?<Tracks tracks={data.tracks}/>:section==="progresso"?<Progress data={data}/>:section==="perfil"?<Profile data={data} logout={logout}/>:section==="licao"?<LessonScreen key={lessonId} id={lessonId!} onComplete={()=>setRefresh(value=>value+1)}/>:section==="pagamento"?<PaymentScreen id={paymentId!}/>:<Plans data={data}/>}</main></div><nav className="bottom-nav">{navItems.map(item=><Link key={item.href} href={item.href} className={section===item.href.slice(1)?"active":""}><item.icon size={21}/><span>{item.label}</span></Link>)}</nav></div>;}
