@@ -1,0 +1,16 @@
+export type IconName = "code" | "database" | "globe";
+export type Exercise = { id: string; prompt: string; code?: string; options: string[]; correctIndex: number; explanation: string };
+export type Lesson = { id: string; title: string; description: string; minutes: number; xp: number; theory: { title: string; text: string; code?: string }[]; exercises: Exercise[] };
+export type Module = { id: string; title: string; description: string; premium: boolean; lessons: Lesson[] };
+export type Track = { id: string; title: string; description: string; icon: IconName; color: string; modules: Module[] };
+export type UserView = { id: string; name: string; email: string; xp: number; level: number; streak: number; isPremium: boolean; premiumUntil: string | null; joinedAt: string };
+export type LessonSummary = Omit<Lesson, "theory" | "exercises"> & { completed: boolean; locked: boolean };
+export type TrackView = Omit<Track, "modules"> & { totalLessons: number; completedLessons: number; modules: (Omit<Module, "lessons"> & { lessons: LessonSummary[] })[] };
+export type ExercisePublic = Omit<Exercise, "correctIndex" | "explanation">;
+export type LessonView = Omit<Lesson, "exercises"> & { exercises: ExercisePublic[]; trackId: string; trackTitle: string; moduleTitle: string; completed: boolean; answeredIds: string[]; nextLessonId: string | null };
+export type Badge = { id: string; title: string; description: string; icon: string; earned: boolean };
+export type StatsView = { completedLessons: number; totalLessons: number; accuracy: number; answeredExercises: number; todayXp: number; dailyGoal: number; badges: Badge[]; activity: { date: string; xp: number }[] };
+export type DashboardView = { user: UserView; stats: StatsView; tracks: TrackView[]; paymentMode: "demo" | "mercadopago" | "unavailable"; nextLessonId: string | null };
+export type AnswerResult = { correct: boolean; explanation: string; correctIndex: number };
+export type CompleteResult = { user: UserView; xpEarned: number; alreadyCompleted: boolean; nextLessonId: string | null };
+export type PaymentView = { id: string; status: "pending" | "approved" | "rejected" | "cancelled" | "refunded"; amount: number; currency: string; mode: "demo" | "mercadopago"; createdAt: string; checkoutUrl?: string };
