@@ -179,3 +179,21 @@ test("tentativa rejeitada não bloqueia aprovação de nova transação no mesmo
   assert.equal(store.user(user.id).isPremium, false);
   db.close();
 });
+
+test("ranking semanal ordena por XP, abrevia nomes, marca o próprio usuário e não vaza dados", () => {
+  const { store, db } = fixture();
+  const ana = store.register("Ana Souza Lima", "ana@example.com", "senha-segura-123");
+  const bruno = store.register("Bruno", "bruno@example.com", "senha-segura-123");
+  const lessons = tracks.find(track => track.id === "logica")!.modules[0].lessons;
+  solve(store, ana.id, lessons[0].id); store.complete(ana.id, lessons[0].id);
+  solve(store, ana.id, lessons[1].id); store.complete(ana.id, lessons[1].id);
+  solve(store, bruno.id, lessons[0].id); store.complete(bruno.id, lessons[0].id);
+  const board = store.leaderboard(bruno.id);
+  assert.equal(board.entries[0].name, "Ana L.");
+  assert.equal(board.entries[0].me, false);
+  assert.equal(board.entries[1].name, "Bruno");
+  assert.equal(board.me?.rank, 2);
+  assert.ok(board.entries[0].week > board.entries[1].week);
+  assert.ok(!JSON.stringify(board).includes("example.com") && !JSON.stringify(board).includes(ana.id));
+  db.close();
+});

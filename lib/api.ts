@@ -1,6 +1,6 @@
 import { StudyStore, paymentMode } from "./store";
 import { AppError } from "./errors";
-import { assertSameOrigin, field, json, readBody, sessionCookie, sessionToken } from "./http";
+import { assertSameOrigin, field, isMobileClient, json, readBody, sessionCookie, sessionToken } from "./http";
 import { createCheckout, processWebhook } from "./payments";
 import { tokenHash } from "./auth";
 
@@ -34,13 +34,15 @@ export async function handleApi(request: Request, segments: string[], store: Stu
       const name = field(body, "name"), email = field(body, "email"), password = field(body, "password");
       throttle(store, request, "register", email);
       const user = store.register(name, email, password);
-      return json({ user }, 201, sessionCookie(store.createSession(user.id)));
+      const token = store.createSession(user.id);
+      return json(isMobileClient(request) ? { user, token } : { user }, 201, sessionCookie(token));
     }
     if (path === "auth/login" && method === "POST") {
       const email = field(body, "email"), password = field(body, "password");
       throttle(store, request, "login", email);
       const user = store.authenticate(email, password);
-      return json({ user }, 200, sessionCookie(store.createSession(user.id)));
+      const token = store.createSession(user.id);
+      return json(isMobileClient(request) ? { user, token } : { user }, 200, sessionCookie(token));
     }
     if (path === "auth/logout" && method === "POST") {
       store.deleteSession(sessionToken(request));
@@ -69,6 +71,7 @@ export async function handleApi(request: Request, segments: string[], store: Stu
     if (path === "me" && method === "GET") return json(store.dashboard(user.id));
     if (path === "tracks" && method === "GET") return json({ tracks: store.trackViews(user.id) });
     if (path === "progress" && method === "GET") return json(store.stats(user.id));
+    if (path === "leaderboard" && method === "GET") return json(store.leaderboard(user.id));
     if (segments[0] === "lessons" && segments[1]) {
       const id = segments[1];
       if (segments.length === 2 && method === "GET") return json(store.lesson(user.id, id));

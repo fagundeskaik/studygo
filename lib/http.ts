@@ -32,7 +32,13 @@ export function field(body: Record<string, unknown>, key: string) {
   if (typeof value !== "string") throw new AppError("Verifique os campos do formulário.");
   return value;
 }
+export function isMobileClient(request: Request) {
+  return request.headers.get("x-client") === "mobile";
+}
 export function sessionToken(request: Request) {
+  // App nativo envia o token no cabeçalho Authorization; o site continua usando o cookie HttpOnly.
+  const bearer = request.headers.get("authorization")?.match(/^Bearer\s+([A-Za-z0-9]+)$/i)?.[1];
+  if (bearer) return bearer;
   return request.headers.get("cookie")?.split(";").map(part => part.trim()).find(part => part.startsWith("studygo_session="))?.slice("studygo_session=".length) || "";
 }
 export function sessionCookie(token: string, clear = false) {

@@ -158,6 +158,16 @@ export class StudyStore {
       return { user: this.user(userId), xpEarned: lesson.xp, alreadyCompleted: false, nextLessonId: lesson.nextLessonId };
     });
   }
+  // Ranking semanal (XP dos últimos 7 dias). Expõe só "Nome S." e números: nunca e-mail nem id de outras pessoas.
+  leaderboard(userId: string) {
+    const since = localDay(new Date(this.clock().getTime() - 6 * DAY_MS));
+    const rows = this.db.prepare(
+      "SELECT u.id AS id, u.name AS name, u.xp AS xp, COALESCE(SUM(c.xp),0) AS week FROM users u LEFT JOIN completions c ON c.user_id = u.id AND c.day >= ? GROUP BY u.id ORDER BY week DESC, u.xp DESC, u.created_at ASC, u.id ASC"
+    ).all(since) as { id: string; name: string; xp: number; week: number }[];
+    const short = (name: string) => { const parts = name.trim().split(/\s+/); return parts.length > 1 ? `${parts[0]} ${parts[parts.length - 1][0].toUpperCase()}.` : parts[0]; };
+    const ranked = rows.map((row, index) => ({ rank: index + 1, name: short(row.name), xp: row.xp, week: row.week, me: row.id === userId }));
+    return { entries: ranked.slice(0, 20), me: ranked.find(entry => entry.me) ?? null, total: ranked.length };
+  }
   stats(userId: string): StatsView {
     const user = this.user(userId), completed = this.completed(userId);
     const aggregate = this.db.prepare("SELECT COALESCE(SUM(attempts),0) AS attempts, COALESCE(SUM(correct_attempts),0) AS correct FROM answers WHERE user_id = ?").get(userId) as { attempts: number; correct: number };

@@ -3,19 +3,21 @@ import assert from 'node:assert/strict';
 import { tracks, findLesson } from '../lib/content';
 import type { Track } from '../lib/types';
 
-test('curated tracks provide a complete free logic path and premium introductions', () => {
+test('curated tracks provide free paths and premium modules', () => {
   const content: Track[] = tracks;
-  assert.deepEqual(content.map(track => track.id), ['logica', 'banco-de-dados', 'desenvolvimento-web']);
-  assert.equal(content[0].modules.length, 3);
+  assert.deepEqual(content.map(track => track.id), ['logica', 'banco-de-dados', 'desenvolvimento-web', 'poo', 'engenharia-de-software']);
+  assert.equal(content[0].modules.length, 4);
   for (const trackModule of content[0].modules) {
     assert.equal(trackModule.premium, false);
     assert.equal(trackModule.lessons.length, 3);
   }
-  for (const track of content.slice(1)) {
-    assert.equal(track.modules.length, 1);
-    assert.equal(track.modules[0].premium, true);
-    assert.equal(track.modules[0].lessons.length, 3);
+  for (const track of content.slice(1, 3)) {
+    assert.equal(track.modules.length, 2);
+    for (const trackModule of track.modules) { assert.equal(trackModule.premium, true); assert.equal(trackModule.lessons.length, 3); }
   }
+  assert.deepEqual(content[3].modules.map(m => m.premium), [false]);
+  assert.deepEqual(content[4].modules.map(m => m.premium), [false, true]);
+  for (const track of content.slice(3)) for (const trackModule of track.modules) assert.equal(trackModule.lessons.length, 3);
 });
 
 test('every lesson has unique identifiers, substantial theory and valid exercises', () => {
@@ -40,7 +42,7 @@ test('every lesson has unique identifiers, substantial theory and valid exercise
     }
     assert.deepEqual(findLesson(lesson.id), { track, module: trackModule, lesson });
   }
-  assert.equal(ids.size, 15);
+  assert.equal(ids.size, 33);
 });
 
 test('lookup starts with primeiros-passos and rejects unknown ids', () => {

@@ -54,3 +54,24 @@ test("API rejeita payload adulterado e mutação cross-origin", async () => {
   assert.equal(invalid.status, 400);
   db.close();
 });
+
+test("App mobile autentica com Bearer token sem cookie e o site não recebe o token no corpo", async () => {
+  const db = new DatabaseSync(":memory:"), store = new StudyStore(db);
+  const post = (path: string, body: object, headers: Record<string, string> = {}) => handleApi(new Request(`http://localhost:3000/api/${path}`, {
+    method: "POST", headers: { "content-type": "application/json", ...headers }, body: JSON.stringify(body)
+  }), path.split("/"), store);
+  const get = (path: string, headers: Record<string, string> = {}) => handleApi(new Request(`http://localhost:3000/api/${path}`, { headers }), path.split("/"), store);
+  const web = await post("auth/register", { name: "Web", email: "web@example.com", password: "senha-segura-123" }, { origin: "http://localhost:3000" });
+  assert.equal(web.status, 201);
+  assert.equal((await web.json()).token, undefined);
+  const mobile = await post("auth/login", { email: "web@example.com", password: "senha-segura-123" }, { "x-client": "mobile" });
+  assert.equal(mobile.status, 200);
+  const { token } = await mobile.json();
+  assert.match(token, /^[a-f0-9]{64}$/);
+  assert.equal((await get("me")).status, 401);
+  assert.equal((await get("me", { authorization: `Bearer ${token}` })).status, 200);
+  assert.equal((await get("me", { authorization: "Bearer invalido" })).status, 401);
+  assert.equal((await post("auth/logout", {}, { authorization: `Bearer ${token}` })).status, 200);
+  assert.equal((await get("me", { authorization: `Bearer ${token}` })).status, 401);
+  db.close();
+});

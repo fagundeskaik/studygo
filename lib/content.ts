@@ -97,6 +97,35 @@ export const tracks: Track[] = [
           ], 6),
         ],
       },
+      {
+        id: 'estruturas-de-dados', title: 'Estruturas de dados', description: 'Vetores, busca, ordenação e custo dos algoritmos.', premium: false,
+        lessons: [
+        lesson('vetores-e-listas', 'Vetores e listas', 'Guarde vários valores em uma única estrutura e percorra cada um.', [
+          { title: 'Várias informações, uma estrutura', text: 'Um vetor (ou lista) guarda uma sequência de valores sob um único nome. Cada posição tem um índice, e na maioria das linguagens a contagem começa em zero: o primeiro elemento fica no índice 0. Em vez de criar nota1, nota2 e nota3, você usa notas[0], notas[1] e notas[2].' },
+          { title: 'Percorrer com repetição', text: 'Para processar todos os elementos, combine a estrutura com um laço. O índice vai de 0 até o tamanho menos um. Acessar uma posição que não existe é um erro comum, chamado de acesso fora dos limites.', code: 'notas ← [8, 6, 10]\nsoma ← 0\npara i de 0 até 2 faça\n  soma ← soma + notas[i]\nfim\nescreva soma' },
+        ], [
+          question('Em um vetor com 5 elementos, qual é o índice do último?', ['5', '4', '1', '0'], 1, 'Como a contagem começa em zero, um vetor com cinco elementos usa os índices de 0 a 4. O último fica no índice 4.'),
+          question('Qual será a saída do exemplo com notas [8, 6, 10]?', ['24', '18', '8', '10'], 0, 'O laço soma 8, 6 e 10, acumulando 24 na variável soma, que é exibida no final.', 'notas ← [8, 6, 10]\nsoma ← 0\npara i de 0 até 2 faça\n  soma ← soma + notas[i]\nfim\nescreva soma'),
+          question('O que acontece ao acessar notas[3] em um vetor de 3 elementos?', ['Retorna a média das notas', 'Cria automaticamente uma nova posição', 'Acessa uma posição inexistente, gerando erro', 'Retorna sempre zero sem problemas'], 2, 'Com três elementos os índices válidos são 0, 1 e 2. Usar o índice 3 está fora dos limites e costuma causar erro ou resultado inválido.'),
+        ], 4),
+          lesson('busca-linear-e-binaria', 'Busca linear e binária', 'Compare duas formas de encontrar um valor em uma coleção.', [
+          { title: 'Procurar um elemento por vez', text: 'Na busca linear, você compara o valor procurado com cada elemento, do início ao fim, até encontrar ou acabar a lista. Funciona em qualquer coleção, ordenada ou não, mas no pior caso examina todos os elementos.' },
+          { title: 'Dividir o problema ao meio', text: 'A busca binária exige uma coleção ordenada. Ela compara o valor com o elemento do meio e descarta metade das posições a cada passo. Em 1.000 elementos, bastam cerca de 10 comparações, enquanto a busca linear pode precisar de 1.000.' },
+        ], [
+          question('Qual é a condição para usar busca binária?', ['A coleção deve estar ordenada', 'A coleção deve ter só números pares', 'A coleção deve ter poucos elementos', 'A coleção deve estar vazia'], 0, 'A busca binária decide qual metade descartar comparando com o elemento do meio, o que só faz sentido se os valores estiverem em ordem.'),
+          question('Em uma lista não ordenada, qual busca é aplicável diretamente?', ['Busca binária', 'Busca linear', 'Nenhuma busca funciona', 'Somente busca por hash obrigatoriamente'], 1, 'A busca linear examina elemento por elemento e não depende de ordenação, por isso funciona em listas desordenadas.'),
+          question('Por que a busca binária é mais rápida em listas grandes?', ['Porque lê a lista de trás para frente', 'Porque ignora o valor procurado', 'Porque descarta metade das posições a cada comparação', 'Porque altera os elementos antes de comparar'], 2, 'A cada comparação, metade dos candidatos é eliminada. O número de passos cresce muito devagar quando a lista aumenta.'),
+        ], 5),
+          lesson('ordenacao-e-complexidade', 'Ordenação e complexidade', 'Entenda como ordenar dados e como medir o custo de um algoritmo.', [
+          { title: 'Colocar os dados em ordem', text: 'Ordenar é reorganizar elementos segundo um critério, como nota crescente. No método da bolha, elementos vizinhos fora de ordem são trocados repetidamente até a lista ficar ordenada. É simples de entender, mas faz muitas comparações em listas grandes.' },
+          { title: 'Medir o custo', text: 'A complexidade descreve como o trabalho cresce com o tamanho da entrada. Um laço simples é proporcional a n; dois laços aninhados sobre os mesmos dados costumam ser proporcionais a n ao quadrado. Entre dois algoritmos corretos, o de menor crescimento tende a escalar melhor.' },
+        ], [
+          question('O que o método da bolha faz a cada passada?', ['Apaga elementos repetidos', 'Troca vizinhos que estão fora de ordem', 'Divide a lista ao meio', 'Soma todos os elementos'], 1, 'A cada passada, pares adjacentes fora de ordem são trocados. Repetindo o processo, a lista termina ordenada.'),
+          question('Qual crescimento é típico de dois laços aninhados sobre n elementos?', ['Proporcional a n ao quadrado', 'Constante, independente de n', 'Proporcional ao logaritmo de n', 'Sempre igual a 2'], 0, 'Para cada um dos n elementos o laço interno percorre outros n, resultando em cerca de n vezes n operações.'),
+          question('Para que serve analisar a complexidade de um algoritmo?', ['Para escolher o nome das variáveis', 'Para prever como o tempo cresce quando a entrada aumenta', 'Para trocar a linguagem de programação', 'Para eliminar a necessidade de testes'], 1, 'A análise de complexidade estima o crescimento do custo com o tamanho da entrada e ajuda a comparar alternativas corretas.'),
+        ], 5),
+        ],
+      },
     ],
   },
   {
@@ -126,7 +155,34 @@ export const tracks: Track[] = [
         question('Qual aluno aparece no INNER JOIN do exemplo?', ['Somente aluno com matrícula correspondente', 'Todo aluno, mesmo sem matrícula', 'Somente aluno sem matrícula', 'Nenhum aluno'], 0, 'INNER JOIN exige correspondência na condição ON; registros sem matrícula ficam fora desse resultado.'),
         question('Qual JOIN preserva alunos à esquerda mesmo sem matrícula?', ['INNER JOIN', 'LEFT JOIN', 'Nenhum JOIN permite isso', 'ORDER BY'], 1, 'LEFT JOIN mantém os registros da tabela à esquerda e preenche com NULL as colunas sem correspondência.'),
       ], 6),
-    ] }],
+    ] },
+    { id: 'sql-na-pratica', title: 'SQL na prática', description: 'Altere dados, resuma informações e organize melhor as tabelas.', premium: true, lessons: [
+      lesson('insert-update-delete', 'INSERT, UPDATE e DELETE', 'Inclua, altere e remova registros com segurança.', [
+        { title: 'Inserir e alterar', text: 'INSERT INTO adiciona uma nova linha informando a tabela, as colunas e os valores. UPDATE altera linhas existentes e usa SET para dizer o novo valor. Sempre acompanhe UPDATE de uma cláusula WHERE; sem ela, todas as linhas da tabela são modificadas.', code: 'INSERT INTO alunos (nome, email)\nVALUES (\'Ana\', \'ana@escola.com\');\nUPDATE alunos SET nome = \'Ana Lima\' WHERE id = 1;' },
+        { title: 'Remover com cuidado', text: 'DELETE FROM remove linhas de uma tabela. Assim como no UPDATE, o WHERE define quais registros serão removidos; sem ele, a tabela fica vazia. Em sistemas reais, vale testar o filtro com um SELECT antes e usar transações para poder desfazer.' },
+      ], [
+        question('O que acontece em UPDATE alunos SET nome = \'X\' sem WHERE?', ['Altera somente o primeiro aluno', 'Altera o nome de todos os alunos', 'Não faz nada', 'Apaga a tabela'], 1, 'Sem WHERE a condição não restringe nenhuma linha, então todas as linhas da tabela recebem o novo valor.'),
+        question('Qual comando adiciona uma nova linha a uma tabela?', ['SELECT', 'DELETE', 'INSERT INTO', 'ORDER BY'], 2, 'INSERT INTO cria um novo registro informando a tabela e os valores das colunas.'),
+        question('Qual é uma boa prática antes de um DELETE com filtro?', ['Executar sem o WHERE para ser mais rápido', 'Testar o mesmo filtro com um SELECT primeiro', 'Apagar a tabela inteira', 'Desligar o banco de dados'], 1, 'Rodar um SELECT com o mesmo WHERE mostra exatamente quais linhas seriam removidas, evitando apagar dados por engano.'),
+      ], 5),
+      lesson('agregacoes-group-by', 'Agregações e GROUP BY', 'Resuma dados com COUNT, SUM, AVG e agrupamentos.', [
+        { title: 'Funções de agregação', text: 'Funções de agregação resumem várias linhas em um valor: COUNT conta registros, SUM soma, AVG calcula a média, MIN e MAX retornam o menor e o maior valor. Elas permitem responder perguntas como quantos alunos existem ou qual é a nota média.' },
+        { title: 'Agrupar e filtrar grupos', text: 'GROUP BY divide as linhas em grupos e aplica a agregação a cada grupo. WHERE filtra linhas antes de agrupar, enquanto HAVING filtra os grupos já calculados.', code: 'SELECT curso_id, AVG(nota) AS media\nFROM matriculas\nGROUP BY curso_id\nHAVING AVG(nota) >= 7;' },
+      ], [
+        question('Qual função retorna a quantidade de linhas?', ['SUM', 'COUNT', 'MAX', 'ORDER'], 1, 'COUNT conta registros; SUM soma valores numéricos e MAX devolve o maior valor.'),
+        question('No exemplo, o que o GROUP BY curso_id faz?', ['Apaga os cursos repetidos', 'Calcula a média separadamente para cada curso', 'Ordena os alunos por nome', 'Junta todas as notas em uma média única'], 1, 'GROUP BY forma um grupo por curso e a função AVG é calculada dentro de cada grupo.', 'SELECT curso_id, AVG(nota) AS media\nFROM matriculas\nGROUP BY curso_id\nHAVING AVG(nota) >= 7;'),
+        question('Qual a diferença principal entre WHERE e HAVING?', ['WHERE filtra linhas antes de agrupar; HAVING filtra grupos depois', 'Não há diferença', 'HAVING só funciona sem agregações', 'WHERE só funciona com GROUP BY'], 0, 'WHERE atua sobre as linhas originais; HAVING atua sobre os resultados agregados dos grupos.'),
+      ], 6),
+      lesson('normalizacao', 'Normalização', 'Organize tabelas para reduzir repetição e inconsistências.', [
+        { title: 'Por que normalizar', text: 'Normalizar é organizar as tabelas para evitar dados repetidos e anomalias. Se o nome do curso é copiado em cada matrícula, uma correção exige mudar muitas linhas e pode deixar versões diferentes do mesmo dado. Guardar o curso em uma tabela própria e referenciá-lo por chave evita isso.' },
+        { title: 'As primeiras formas normais', text: 'Na 1FN, cada coluna guarda um valor atômico, sem listas dentro de uma célula. Na 2FN, os atributos dependem da chave inteira. Na 3FN, atributos não dependem de outros atributos que não são chave. Na prática, a normalização equilibra consistência e desempenho.' },
+      ], [
+        question('Qual problema a normalização ajuda a evitar?', ['Dados repetidos e inconsistentes', 'Uso de chaves primárias', 'Criação de tabelas', 'Consultas com SELECT'], 0, 'Ao separar informações em tabelas relacionadas, cada fato é guardado uma só vez, o que reduz repetição e divergências.'),
+        question('Qual situação viola a 1FN?', ['Uma coluna com um único telefone por linha', 'Uma coluna telefones guardando vários números separados por vírgula', 'Uma tabela com chave primária', 'Uma coluna do tipo data'], 1, 'A 1FN exige valores atômicos. Vários telefones em uma só célula impedem filtrar e relacionar cada número corretamente.'),
+        question('Onde guardar o nome do curso para não repeti-lo em cada matrícula?', ['Em todas as matrículas, por segurança', 'Em uma tabela de cursos, referenciada por chave', 'Em um arquivo de texto qualquer', 'Dentro do nome do aluno'], 1, 'Uma tabela de cursos com chave primária guarda o nome uma vez, e as matrículas apontam para ela por uma chave estrangeira.'),
+      ], 6),
+    ] }
+    ],
   },
   {
     id: 'desenvolvimento-web', title: 'Desenvolvimento web', description: 'Construa sua base em HTML, CSS e JavaScript.', icon: 'globe', color: 'emerald',
@@ -155,7 +211,122 @@ export const tracks: Track[] = [
         question('Qual propriedade é adequada para exibir texto não confiável?', ['innerHTML', 'outerHTML', 'textContent', 'Um atributo onclick'], 2, 'TextContent insere texto literal sem interpretá-lo como marcação HTML, reduzindo risco de injeção.'),
         question('Por que validar também no servidor?', ['Porque o cliente pode ser alterado ou contornado', 'Porque HTML nunca funciona', 'Para evitar qualquer feedback visual', 'Porque eventos não aceitam funções'], 0, 'Requisições podem ser enviadas fora da interface. O servidor precisa garantir regras e permissões independentemente do cliente.'),
       ], 6),
-    ] }],
+    ] },
+    { id: 'web-dinamica', title: 'Web dinâmica', description: 'HTTP, APIs, JavaScript assíncrono e segurança.', premium: true, lessons: [
+      lesson('http-e-apis', 'HTTP e APIs', 'Entenda como cliente e servidor conversam na web.', [
+        { title: 'Pedido e resposta', text: 'O navegador envia uma requisição HTTP e o servidor devolve uma resposta. A requisição tem método, endereço e cabeçalhos; a resposta tem um código de status. GET busca dados, POST envia dados para criar algo, PUT altera e DELETE remove.' },
+        { title: 'Códigos de status e REST', text: 'Os códigos 2xx indicam sucesso, 4xx indicam erro do cliente (como 404, não encontrado, e 401, não autenticado) e 5xx indicam erro do servidor. Uma API REST expõe recursos por endereços, como /alunos/7, e usa os métodos HTTP para as operações. Os dados costumam trafegar em JSON.', code: 'GET /alunos/7\n200 OK\n{ "id": 7, "nome": "Ana" }' },
+      ], [
+        question('Qual método HTTP é usado normalmente para buscar dados?', ['POST', 'GET', 'DELETE', 'PUT'], 1, 'GET solicita um recurso sem alterá-lo. POST cria, PUT atualiza e DELETE remove.'),
+        question('O que significa o status 404?', ['Sucesso', 'Erro interno do servidor', 'Recurso não encontrado', 'Acesso permitido'], 2, '404 indica que o recurso solicitado não foi encontrado. É um erro da família 4xx, do lado do cliente.'),
+        question('Qual formato de dados é muito usado em APIs REST?', ['JSON', 'JPEG', 'MP3', 'EXE'], 0, 'JSON é leve, legível e fácil de gerar e interpretar em várias linguagens, por isso é o formato mais comum em APIs.'),
+      ], 5),
+      lesson('javascript-assincrono-fetch', 'JavaScript assíncrono e fetch', 'Busque dados sem travar a interface.', [
+        { title: 'Esperar sem travar', text: 'Buscar dados na rede leva tempo. Em vez de travar a página, o JavaScript usa operações assíncronas: a requisição é iniciada e o resultado chega depois. Uma Promise representa um valor que ficará disponível no futuro e pode terminar com sucesso ou com erro.' },
+        { title: 'async, await e tratamento de erro', text: 'A função fetch devolve uma Promise. Com async e await, o código espera o resultado de forma legível. Como a rede pode falhar, use try e catch e verifique response.ok, já que um status 404 não gera exceção por si só.', code: 'async function carregar() {\n  try {\n    const r = await fetch(\'/api/me\');\n    if (!r.ok) throw new Error(\'Falhou\');\n    return await r.json();\n  } catch (e) {\n    console.error(e);\n  }\n}' },
+      ], [
+        question('O que uma Promise representa?', ['Um valor que estará disponível no futuro', 'Uma variável sempre constante', 'Um estilo CSS', 'Um tipo de formulário'], 0, 'A Promise representa o resultado futuro de uma operação assíncrona, que pode ser cumprida com um valor ou rejeitada com um erro.'),
+        question('Para que serve o await dentro de uma função async?', ['Para apagar a Promise', 'Para esperar o resultado da Promise antes de seguir', 'Para repetir a função infinitamente', 'Para converter texto em HTML'], 1, 'Await pausa a função async até a Promise terminar, sem bloquear o restante da página.'),
+        question('Por que checar response.ok depois do fetch?', ['Porque fetch sempre lança erro em qualquer status', 'Porque um status de erro como 404 não rejeita a Promise sozinho', 'Porque response.ok converte o JSON', 'Porque evita o uso de await'], 1, 'O fetch só rejeita em falhas de rede. Respostas como 404 ou 500 chegam normalmente, então é preciso verificar response.ok.'),
+      ], 6),
+      lesson('seguranca-web-basica', 'Segurança web básica', 'Conheça os riscos mais comuns e como se proteger.', [
+        { title: 'Nunca confie na entrada', text: 'Todo dado enviado pelo usuário pode ser malicioso. A injeção de SQL acontece quando a entrada é concatenada em uma consulta e altera seu significado. A defesa é usar consultas parametrizadas, que separam o código SQL dos valores informados.' },
+        { title: 'XSS, senhas e HTTPS', text: 'No XSS, um script inserido pelo atacante é executado no navegador de outra pessoa; escapar a saída e usar textContent reduz o risco. Senhas nunca devem ser guardadas em texto puro: use um hash lento com sal. O HTTPS criptografa a conexão e protege os dados em trânsito.' },
+      ], [
+        question('Qual é a defesa mais indicada contra injeção de SQL?', ['Consultas parametrizadas', 'Esconder o botão de enviar', 'Usar letras maiúsculas', 'Aumentar o tamanho da senha do banco'], 0, 'Com consultas parametrizadas, o valor do usuário é tratado como dado e nunca como parte do comando SQL.'),
+        question('Como as senhas devem ser armazenadas?', ['Em texto puro, para facilitar a recuperação', 'Como hash seguro com sal', 'Em um cookie do navegador', 'No código do front-end'], 1, 'Guardar somente um hash lento com sal impede que vazamentos exponham as senhas originais.'),
+        question('O que o HTTPS protege?', ['A conexão entre navegador e servidor, criptografando os dados em trânsito', 'Somente a cor do site', 'O nome do arquivo HTML', 'A velocidade do processador'], 0, 'O HTTPS criptografa a comunicação, dificultando que terceiros leiam ou alterem os dados enquanto trafegam.'),
+      ], 5),
+    ] }
+    ],
+  },
+  {
+    id: 'poo', title: 'Programação orientada a objetos', description: 'Classes, objetos, encapsulamento, herança e polimorfismo.', icon: 'code', color: 'violet',
+    modules: [
+    { id: 'fundamentos-poo', title: 'Fundamentos de POO', description: 'Pense em objetos para organizar programas maiores.', premium: false, lessons: [
+      lesson('classes-e-objetos', 'Classes e objetos', 'Modele coisas do mundo real com atributos e comportamentos.', [
+        { title: 'Molde e instância', text: 'Uma classe é um molde que descreve atributos (dados) e métodos (comportamentos). Um objeto é uma instância da classe, criado a partir desse molde. A classe Aluno pode ter nome e nota, e cada aluno cadastrado é um objeto com seus próprios valores.' },
+        { title: 'Construtor e métodos', text: 'O construtor inicializa o objeto ao criá-lo. Métodos operam sobre os atributos do próprio objeto, normalmente referenciado por this ou self. Dois objetos da mesma classe têm estados independentes: alterar um não muda o outro.', code: 'classe Aluno\n  nome\n  nota\n  método aprovado()\n    retorne nota >= 7\nfim\n\nana ← novo Aluno("Ana", 8)' },
+      ], [
+        question('Qual é a relação entre classe e objeto?', ['Objeto é um molde e classe é a cópia', 'Classe é o molde e objeto é uma instância dele', 'São sempre a mesma coisa', 'Classe só existe em banco de dados'], 1, 'A classe define a estrutura e o comportamento; cada objeto é uma instância concreta criada a partir dela.'),
+        question('O que é um atributo?', ['Um dado que descreve o objeto', 'Um erro de sintaxe', 'Um tipo de repetição', 'Um arquivo de imagem'], 0, 'Atributos guardam o estado do objeto, como o nome e a nota de um aluno.'),
+        question('Se dois objetos Aluno são criados, o que acontece ao mudar a nota de um deles?', ['A nota do outro também muda', 'Somente o objeto alterado muda', 'A classe é apagada', 'Os dois são removidos'], 1, 'Cada objeto mantém seu próprio estado, então alterar um atributo em um objeto não afeta os demais.'),
+      ], 5),
+      lesson('encapsulamento', 'Encapsulamento', 'Proteja o estado interno dos objetos.', [
+        { title: 'Esconder detalhes', text: 'Encapsulamento significa agrupar dados e comportamentos na mesma classe e controlar o acesso ao que é interno. Atributos costumam ser privados, e a classe oferece métodos públicos para ler ou alterar o estado de forma controlada.' },
+        { title: 'Validar na entrada', text: 'Ao expor um método como depositar(valor), a classe pode recusar valores negativos e manter o saldo sempre consistente. Se o atributo fosse público, qualquer parte do programa poderia colocá-lo em um estado inválido.', code: 'classe Conta\n  privado saldo\n  método depositar(valor)\n    se valor > 0 então saldo ← saldo + valor\n  fim\nfim' },
+      ], [
+        question('Qual é o objetivo do encapsulamento?', ['Deixar todos os atributos públicos', 'Controlar o acesso ao estado interno do objeto', 'Eliminar os métodos', 'Duplicar objetos'], 1, 'O encapsulamento protege o estado interno e define uma interface controlada para usá-lo.'),
+        question('Por que o saldo da conta deveria ser privado?', ['Para ocupar menos memória', 'Para que só métodos da classe o alterem, mantendo regras de validação', 'Para impedir que a conta tenha métodos', 'Porque números não podem ser públicos'], 1, 'Com o saldo privado, as alterações passam por métodos que aplicam as regras, evitando valores inválidos.'),
+        question('No exemplo, o que o método depositar faz com um valor negativo?', ['Soma ao saldo normalmente', 'Ignora o valor, pois a condição valor > 0 é falsa', 'Apaga a conta', 'Troca o sinal e deposita'], 1, 'A condição exige valor maior que zero. Para valores negativos o saldo não é alterado.', 'classe Conta\n  privado saldo\n  método depositar(valor)\n    se valor > 0 então saldo ← saldo + valor\n  fim\nfim'),
+      ], 5),
+      lesson('heranca-e-polimorfismo', 'Herança e polimorfismo', 'Reaproveite comportamento e trate objetos diferentes de forma uniforme.', [
+        { title: 'Herdar de outra classe', text: 'Na herança, uma subclasse reaproveita atributos e métodos de uma superclasse e pode acrescentar ou redefinir comportamentos. Cachorro e Gato podem herdar de Animal, que já define nome e o método emitirSom.' },
+        { title: 'Um comportamento, várias formas', text: 'Polimorfismo permite chamar o mesmo método em objetos de classes diferentes, e cada um responde à sua maneira. Uma lista de Animais pode chamar emitirSom em todos: o cachorro late e o gato mia. Prefira herança quando existe uma relação "é um"; caso contrário, considere composição.', code: 'para cada animal em animais\n  animal.emitirSom()\nfim' },
+      ], [
+        question('O que a herança permite?', ['Reaproveitar atributos e métodos de outra classe', 'Apagar a superclasse', 'Executar o programa mais rápido sempre', 'Evitar o uso de objetos'], 0, 'A subclasse herda o que a superclasse define e pode estender ou redefinir esse comportamento.'),
+        question('No exemplo, por que cada animal responde de forma diferente a emitirSom?', ['Porque o método é sorteado', 'Por causa do polimorfismo: cada classe redefine o método', 'Porque a lista está ordenada', 'Porque a classe Animal é privada'], 1, 'No polimorfismo, o método chamado é o da classe real do objeto, então cachorro e gato produzem sons distintos.', 'para cada animal em animais\n  animal.emitirSom()\nfim'),
+        question('Quando a herança é indicada?', ['Quando existe uma relação "é um" entre as classes', 'Sempre que duas classes têm atributos com o mesmo nome', 'Para esconder dados', 'Para evitar criar construtores'], 0, 'Herança modela a relação "é um", como Cachorro é um Animal. Sem essa relação, a composição costuma ser melhor.'),
+      ], 6),
+    ] },
+    ],
+  },
+  {
+    id: 'engenharia-de-software', title: 'Engenharia de software', description: 'Requisitos, métodos ágeis, UML, Git, testes e código limpo.', icon: 'code', color: 'sky',
+    modules: [
+    { id: 'processo-de-software', title: 'Processo de software', description: 'Do requisito ao diagrama: como projetos são planejados.', premium: false, lessons: [
+      lesson('requisitos-de-software', 'Requisitos de software', 'Descubra o que o sistema precisa fazer e com que qualidade.', [
+        { title: 'O que o sistema deve fazer', text: 'Requisitos funcionais descrevem as funções do sistema, como cadastrar aluno ou emitir boletim. Requisitos não funcionais descrevem qualidades, como desempenho, segurança, usabilidade e disponibilidade. Ambos precisam ser claros e verificáveis.' },
+        { title: 'Histórias e critérios', text: 'Em equipes ágeis, requisitos viram histórias de usuário: "Como aluno, quero ver minhas notas para acompanhar meu desempenho". Cada história ganha critérios de aceite, que dizem como saber que ela está pronta. Requisitos vagos, como "rápido", geram interpretações diferentes.' },
+      ], [
+        question('Qual é um exemplo de requisito funcional?', ['O sistema deve cadastrar um novo aluno', 'O sistema deve responder em menos de 2 segundos', 'O sistema deve ser bonito', 'O sistema deve funcionar em qualquer lugar'], 0, 'Cadastrar aluno é uma função que o sistema executa. Tempo de resposta é um requisito não funcional.'),
+        question('Qual alternativa é um requisito não funcional?', ['Emitir boletim', 'Cadastrar professor', 'Proteger os dados com autenticação', 'Listar disciplinas'], 2, 'Segurança é uma qualidade do sistema, e não uma função de negócio, por isso é não funcional.'),
+        question('Para que servem os critérios de aceite de uma história?', ['Para definir quando a história está concluída', 'Para escolher a linguagem', 'Para substituir os testes', 'Para decorar a tela'], 0, 'Os critérios de aceite tornam objetivo o que significa "pronto", reduzindo interpretações diferentes.'),
+      ], 5),
+      lesson('ciclo-de-vida-e-metodos-ageis', 'Ciclo de vida e métodos ágeis', 'Compare o modelo em cascata com o desenvolvimento iterativo.', [
+        { title: 'Etapas do desenvolvimento', text: 'O ciclo de vida de software passa por levantamento de requisitos, projeto, implementação, testes, implantação e manutenção. No modelo em cascata, cada etapa termina antes da próxima começar, o que funciona bem quando os requisitos são estáveis.' },
+        { title: 'Entregar em ciclos curtos', text: 'Métodos ágeis, como Scrum, dividem o trabalho em ciclos curtos chamados sprints. A cada sprint a equipe entrega uma parte funcional e recebe feedback, adaptando o plano. No Scrum há papéis (Product Owner, Scrum Master, time), reuniões diárias e uma retrospectiva ao final.' },
+      ], [
+        question('Qual característica define o modelo em cascata?', ['Etapas sequenciais, uma terminando antes da próxima', 'Entregas semanais obrigatórias', 'Ausência de testes', 'Mudança constante dos requisitos'], 0, 'No modelo em cascata, as fases acontecem em sequência, e voltar a uma etapa anterior costuma ser custoso.'),
+        question('O que é uma sprint no Scrum?', ['Um bug grave', 'Um ciclo curto de trabalho com entrega de uma parte funcional', 'Um tipo de banco de dados', 'Uma linguagem de programação'], 1, 'A sprint é um intervalo de tempo fixo e curto em que o time entrega um incremento do produto.'),
+        question('Qual é a principal vantagem dos métodos ágeis?', ['Eliminar a necessidade de planejamento', 'Receber feedback cedo e adaptar o plano', 'Nunca precisar de requisitos', 'Evitar o trabalho em equipe'], 1, 'Entregas frequentes geram feedback rápido, permitindo ajustar o rumo antes de gastar muito esforço.'),
+      ], 5),
+      lesson('uml-diagramas', 'UML e diagramas', 'Represente o sistema com diagramas padronizados.', [
+        { title: 'Uma linguagem visual', text: 'A UML é uma linguagem visual para modelar sistemas. O diagrama de casos de uso mostra os atores e o que eles fazem no sistema, como o aluno consultando notas. É útil no início, para conversar com quem não programa.' },
+        { title: 'Estrutura e sequência', text: 'O diagrama de classes mostra classes, atributos, métodos e relacionamentos, como herança e associação. O diagrama de sequência mostra a ordem das mensagens trocadas entre objetos ao longo do tempo. Cada diagrama responde a uma pergunta diferente sobre o sistema.' },
+      ], [
+        question('Qual diagrama mostra atores e suas interações com o sistema?', ['Diagrama de casos de uso', 'Diagrama de classes', 'Diagrama de sequência', 'Diagrama de pizza'], 0, 'O diagrama de casos de uso descreve quem usa o sistema e quais funcionalidades cada ator utiliza.'),
+        question('O que o diagrama de classes representa?', ['O horário das reuniões', 'Classes, atributos, métodos e relacionamentos', 'Somente as telas do aplicativo', 'Apenas o banco de dados físico'], 1, 'O diagrama de classes descreve a estrutura estática do sistema: o que existe e como se relaciona.'),
+        question('Qual diagrama enfatiza a ordem das mensagens entre objetos?', ['Diagrama de sequência', 'Diagrama de casos de uso', 'Diagrama de pacotes', 'Diagrama de classes'], 0, 'O diagrama de sequência organiza as mensagens ao longo do tempo, mostrando quem chama quem e em qual ordem.'),
+      ], 5),
+    ] },
+    { id: 'qualidade-e-equipe', title: 'Qualidade e trabalho em equipe', description: 'Versionamento, testes e boas práticas de código.', premium: true, lessons: [
+      lesson('git-e-versionamento', 'Git e versionamento', 'Registre a história do código e trabalhe em equipe sem sobrescrever o trabalho dos outros.', [
+        { title: 'Histórico de mudanças', text: 'O Git guarda o histórico do projeto em commits, cada um com uma mensagem que explica a mudança. Isso permite voltar a versões anteriores e entender quem mudou o quê. O fluxo básico é alterar arquivos, adicionar à área de preparação e fazer o commit.', code: 'git add .\ngit commit -m "Adiciona login"\ngit push' },
+        { title: 'Ramos e colaboração', text: 'Branches (ramos) permitem desenvolver uma funcionalidade isolada sem afetar a versão principal. Depois, o ramo é integrado por merge, normalmente revisado em um pull request. Se duas pessoas alteram a mesma linha, ocorre um conflito, que precisa ser resolvido manualmente.' },
+      ], [
+        question('Para que serve um commit?', ['Para registrar um conjunto de mudanças no histórico', 'Para apagar o repositório', 'Para instalar bibliotecas', 'Para iniciar o servidor'], 0, 'O commit grava um ponto no histórico com uma mensagem, permitindo consultar ou voltar a esse estado depois.'),
+        question('Qual a vantagem de usar uma branch para uma nova funcionalidade?', ['Desenvolver sem afetar a versão principal', 'Impedir que outras pessoas vejam o código', 'Deixar de usar commits', 'Compilar mais rápido'], 0, 'A branch isola o trabalho em andamento, e o merge só acontece quando a funcionalidade está pronta e revisada.'),
+        question('O que causa um conflito de merge?', ['Duas alterações diferentes na mesma parte do mesmo arquivo', 'Um commit com mensagem longa', 'Um arquivo vazio', 'O uso de letras maiúsculas'], 0, 'Quando o Git não consegue decidir qual versão de um trecho manter, ele sinaliza o conflito para ser resolvido manualmente.'),
+      ], 5),
+      lesson('testes-de-software', 'Testes de software', 'Garanta que o código faz o que deveria, hoje e depois de cada mudança.', [
+        { title: 'Por que testar', text: 'Testes automatizados verificam o comportamento do código e avisam quando uma mudança quebra algo que funcionava. Testes unitários verificam pequenas partes isoladas, como uma função; testes de integração verificam se partes diferentes funcionam juntas.' },
+        { title: 'Escrever bons testes', text: 'Um bom teste segue o padrão preparar, executar e verificar. Teste o caso comum, os limites (como zero e valores máximos) e as entradas inválidas. Testes devem ser rápidos e independentes entre si, e um teste que falha precisa apontar com clareza o que está errado.', code: 'teste("dobro de 7 é 14", () => {\n  esperar(dobro(7)).igualA(14)\n})' },
+      ], [
+        question('O que um teste unitário verifica?', ['Uma pequena parte isolada do código', 'O sistema inteiro em produção', 'O design das telas', 'A velocidade da internet'], 0, 'Testes unitários focam em unidades pequenas, como funções, de forma isolada e rápida.'),
+        question('Quais casos vale testar além do caso comum?', ['Somente casos impossíveis', 'Limites e entradas inválidas', 'Nenhum outro caso', 'Apenas o nome das variáveis'], 1, 'Muitos erros aparecem nas fronteiras e em entradas inesperadas, por isso eles merecem testes próprios.'),
+        question('Qual benefício os testes automatizados trazem ao mudar o código?', ['Detectar rapidamente quando algo que funcionava quebrou', 'Eliminar a necessidade de ler o código', 'Aumentar o tamanho do arquivo', 'Impedir qualquer alteração'], 0, 'Rodar os testes depois de cada mudança revela regressões cedo, quando ainda é barato corrigir.'),
+      ], 5),
+      lesson('codigo-limpo', 'Código limpo', 'Escreva código que outras pessoas (e você mesmo) consigam entender.', [
+        { title: 'Nomes e funções pequenas', text: 'Código limpo comunica a intenção. Prefira nomes que expliquem o propósito, como calcularMediaFinal, em vez de abreviações como calc2. Funções pequenas, que fazem uma só coisa, são mais fáceis de entender, testar e reutilizar.' },
+        { title: 'Evitar repetição e complexidade', text: 'O princípio DRY (não se repita) recomenda reunir lógica duplicada em um só lugar, para que uma correção valha para todos os usos. Comentários devem explicar o porquê, e não repetir o que o código já diz. Refatorar é melhorar a estrutura sem mudar o comportamento, apoiado por testes.' },
+      ], [
+        question('Qual nome de função comunica melhor a intenção?', ['calc2', 'x', 'calcularMediaFinal', 'f1'], 2, 'Um nome descritivo permite entender o que a função faz sem precisar ler seu corpo.'),
+        question('O que significa o princípio DRY?', ['Evitar duplicar lógica, centralizando-a em um só lugar', 'Usar sempre variáveis curtas', 'Escrever o máximo de comentários', 'Nunca criar funções'], 0, 'DRY reduz repetição: corrigir a lógica em um ponto passa a valer para todos os lugares que a usam.'),
+        question('O que é refatorar?', ['Reescrever o sistema com nova funcionalidade', 'Melhorar a estrutura do código sem mudar o comportamento', 'Apagar os testes', 'Trocar o banco de dados'], 1, 'Refatorar reorganiza o código para torná-lo mais claro e simples, mantendo o resultado externo igual.'),
+      ], 5),
+    ] },
+    ],
   },
 ];
 
