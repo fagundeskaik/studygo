@@ -92,10 +92,10 @@ export class StudyStore {
   }
   resetPassword(token: string, password: string) {
     validPassword(password);
-    const row = this.db.prepare("SELECT user_id FROM password_resets WHERE token_hash = ? AND expires_at > ?").get(tokenHash(token), this.now()) as { user_id: string } | undefined;
-    if (!row) throw new AppError("Link inválido ou expirado. Solicite um novo link.");
     const hash = hashPassword(password);
     this.transaction(() => {
+      const row = this.db.prepare("DELETE FROM password_resets WHERE token_hash = ? AND expires_at > ? RETURNING user_id").get(tokenHash(token), this.now()) as { user_id: string } | undefined;
+      if (!row) throw new AppError("Link inválido ou expirado. Solicite um novo link.");
       this.db.prepare("UPDATE users SET password_hash = ? WHERE id = ?").run(hash, row.user_id);
       this.db.prepare("DELETE FROM password_resets WHERE user_id = ?").run(row.user_id);
       this.db.prepare("DELETE FROM sessions WHERE user_id = ?").run(row.user_id);
@@ -103,10 +103,12 @@ export class StudyStore {
   }
   rateLimit(bucket: string, limit: number, windowMs: number) {
     const now = this.clock().getTime();
-    this.db.prepare("DELETE FROM rate_limits WHERE expires_at <= ?").run(now);
-    const row = this.db.prepare("SELECT hits FROM rate_limits WHERE bucket = ?").get(bucket) as { hits: number } | undefined;
-    if (row && row.hits >= limit) throw new AppError("Muitas tentativas. Aguarde alguns minutos e tente novamente.", 429);
-    this.db.prepare("INSERT INTO rate_limits VALUES (?,1,?) ON CONFLICT(bucket) DO UPDATE SET hits = hits + 1").run(bucket, now + windowMs);
+    this.transaction(() => {
+      this.db.prepare("DELETE FROM rate_limits WHERE expires_at <= ?").run(now);
+      const result = this.db.prepare(`INSERT INTO rate_limits VALUES (?,1,?)
+        ON CONFLICT(bucket) DO UPDATE SET hits = hits + 1 WHERE hits < ?`).run(bucket, now + windowMs, limit);
+      if (!result.changes) throw new AppError("Muitas tentativas. Aguarde alguns minutos e tente novamente.", 429);
+    });
   }
   private completed(userId: string) {
     return new Set((this.db.prepare("SELECT lesson_id FROM completions WHERE user_id = ?").all(userId) as { lesson_id: string }[]).map(row => row.lesson_id));
@@ -229,7 +231,8 @@ export class StudyStore {
         throw new AppError("Pagamento já associado a outra transação.", 409);
       }
       if (row.status === "approved" && (status === "pending" || status === "rejected")) return;
-      if (row.applied_at && (row.status === "refunded" || row.status === "cancelled") && status === "approved") return;
+      if (row.applied_at && row.status === "refunded") return;
+      if (row.applied_at && row.status === "cancelled" && status !== "refunded") return;
       if (status === "approved" && !row.applied_at) {
         this.db.prepare("UPDATE payments SET applied_at = ? WHERE id = ?").run(this.now(), id);
       }

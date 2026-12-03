@@ -13,6 +13,18 @@ function fixture(date = "2026-10-01T15:00:00.000Z") {
 function student(store: StudyStore, email = "arthur@example.com") {
   return store.register("Arthur", email, "senha-segura-123");
 }
+
+test("eventos atrasados não reativam um pagamento estornado", () => {
+  const { store, db } = fixture();
+  const user = student(store);
+  const payment = store.createPayment(user.id, "mercadopago");
+  for (const status of ["approved", "refunded", "pending", "approved"] as const) {
+    store.settlePayment(payment.id, status, "100");
+  }
+  assert.equal(store.payment(user.id, payment.id).status, "refunded");
+  assert.equal(store.user(user.id).isPremium, false);
+  db.close();
+});
 function solve(store: StudyStore, userId: string, lessonId: string) {
   const lesson = tracks.flatMap(t => t.modules.flatMap(m => m.lessons)).find(l => l.id === lessonId)!;
   for (const exercise of lesson.exercises) store.answer(userId, lessonId, exercise.id, exercise.correctIndex);
